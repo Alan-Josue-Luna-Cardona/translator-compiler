@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LinguaComp — Compilador Traductor EN↔ES</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Mono:ital,wght@0,400;0,700;1,400&family=Syne:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <!-- Header -->
+  <header class="header">
+    <div class="header-brand">
+      <span class="brand-icon">⟨/⟩</span>
+      <span class="brand-name">LinguaComp</span>
+      <span class="brand-tag">v1.0 — Compilador Traductor</span>
+    </div>
+    <div class="header-actions">
+      <button class="btn-icon" id="btn-voice" title="Dictado por voz">🎙️</button>
+      <button class="btn-icon" id="btn-upload" title="Cargar archivo .txt">📂</button>
+      <input type="file" id="file-input" accept=".txt" style="display:none" />
+      <div class="lang-toggle">
+        <button class="lang-btn active" id="btn-en-es" data-dir="en-es">EN → ES</button>
+        <button class="lang-btn" id="btn-es-en" data-dir="es-en">ES → EN</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main editor area -->
+  <main class="editor-grid">
+    <!-- Input panel -->
+    <section class="panel panel-input">
+      <div class="panel-header">
+        <span class="panel-lang" id="input-lang-label">English</span>
+        <span class="panel-hint">Escribe o pega tu texto aquí</span>
+        <button class="btn-clear" id="btn-clear">✕ Limpiar</button>
+      </div>
+      <textarea id="input-text" placeholder="Type your sentence here...&#10;&#10;Example: The big dog runs quickly in the park." spellcheck="false"></textarea>
+      <div class="panel-footer">
+        <span id="input-word-count">0 palabras</span>
+        <button class="btn-compile" id="btn-compile">
+          <span class="btn-compile-icon">▶</span>
+          Compilar &amp; Traducir
+        </button>
+      </div>
+    </section>
+
+    <!-- Output panel -->
+    <section class="panel panel-output">
+      <div class="panel-header">
+        <span class="panel-lang" id="output-lang-label">Español</span>
+        <span class="panel-hint">Traducción generada</span>
+        <button class="btn-copy" id="btn-copy">⧉ Copiar</button>
+      </div>
+      <div id="output-text" class="output-area">
+        <div class="output-placeholder">
+          <span class="placeholder-icon">⟨/⟩</span>
+          <p>La traducción aparecerá aquí una vez que el compilador procese tu texto sin errores.</p>
+        </div>
+      </div>
+      <div class="panel-footer">
+        <span id="status-indicator" class="status-idle">● En espera</span>
+      </div>
+    </section>
+  </main>
+
+  <!-- Analysis Tabs -->
+  <section class="analysis-section">
+    <div class="tabs">
+      <button class="tab active" data-tab="tokens">Tokens</button>
+      <button class="tab" data-tab="symbols">Tabla de Símbolos</button>
+      <button class="tab" data-tab="errors">Errores</button>
+      <button class="tab" data-tab="ast">Árbol de Derivación</button>
+      <button class="tab" data-tab="bnf">BNF</button>
+    </div>
+
+    <div class="tab-content active" id="tab-tokens">
+      <div class="empty-state" id="tokens-empty">Ejecuta el compilador para ver los tokens generados.</div>
+      <div id="tokens-table" class="hidden"></div>
+    </div>
+
+    <div class="tab-content" id="tab-symbols">
+      <div class="empty-state" id="symbols-empty">Ejecuta el compilador para ver la tabla de símbolos.</div>
+      <div id="symbols-table" class="hidden"></div>
+    </div>
+
+    <div class="tab-content" id="tab-errors">
+      <div class="empty-state" id="errors-empty">✓ Sin errores detectados aún. Ejecuta el compilador.</div>
+      <div id="errors-table" class="hidden"></div>
+    </div>
+
+    <div class="tab-content" id="tab-ast">
+      <div class="empty-state" id="ast-empty">Ejecuta el compilador para ver el árbol de derivación.</div>
+      <div id="ast-view" class="hidden"></div>
+    </div>
+
+    <div class="tab-content" id="tab-bnf">
+      <div id="bnf-view">
+        <h3 class="bnf-title">Gramática BNF del Traductor</h3>
+        <pre class="bnf-block" id="bnf-content"></pre>
+      </div>
+    </div>
+  </section>
+
+  <!-- Voice modal -->
+  <div class="modal hidden" id="voice-modal">
+    <div class="modal-card">
+      <div class="voice-animation">
+        <div class="voice-ring r1"></div>
+        <div class="voice-ring r2"></div>
+        <div class="voice-ring r3"></div>
+        <span class="voice-mic">🎙️</span>
+      </div>
+      <p>Escuchando... habla ahora</p>
+      <button id="btn-stop-voice" class="btn-compile">Detener</button>
+    </div>
+  </div>
+  <div class="modal-overlay hidden" id="modal-overlay"></div>
+
+  <script src="js/lexer.js"></script>
+  <script src="js/parser.js"></script>
+  <script src="js/semantic.js"></script>
+  <script src="js/translator.js"></script>
+  <script src="js/ui.js"></script>
+</body>
+</html>
